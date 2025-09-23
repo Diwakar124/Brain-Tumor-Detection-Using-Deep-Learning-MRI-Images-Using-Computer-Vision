@@ -1,74 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tumor Detection System</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MRI Tumor Detection System</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f8f9fa;
-        }
+      /* General Body Styles */
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        color: #ffffff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 0;
+      }
 
-        .container {
-            max-width: 600px; /* Set a max width for the container */
-            margin: 0 auto;   /* Center the container horizontally */
-        }
+      .container {
+        max-width: 700px;
+        width: 100%;
+      }
 
-        .card {
-            border-radius: 15px;
-        }
+      /* Header */
+      .header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .header h1 {
+        color: #00e0ff;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px #00e0ff, 0 0 20px #00e0ff;
+      }
+      .header p {
+        color: #bbb;
+        font-size: 1.1rem;
+      }
 
+      /* Glassmorphism Card */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
+      }
+
+      /* File Input & Button */
+      input[type="file"] {
+        padding: 10px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(0, 255, 255, 0.3);
+        color: #fff;
+      }
+
+      .btn-primary {
+        width: 100%;
+        background: linear-gradient(135deg, #00e0ff, #0050ff);
+        border: none;
+        font-weight: 600;
+        padding: 14px;
+        font-size: 1.1rem;
+        text-shadow: 0 0 5px #00e0ff;
+        transition: all 0.3s ease;
+      }
+      .btn-primary:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #0050ff, #00e0ff);
+        box-shadow: 0 0 15px #00e0ff, 0 0 30px #0050ff;
+      }
+
+      /* Progress Bar */
+      .progress {
+        height: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 15px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .progress-bar {
+        background: linear-gradient(90deg, #00e0ff, #0050ff);
+        width: 0%;
+        transition: width 1s ease;
+      }
+
+      /* Results */
+      #results {
+        margin-top: 30px;
+        animation: fadeIn 0.6s ease forwards;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+      }
+      #results img {
+        max-height: 400px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+        margin-top: 15px;
+        border: 2px solid rgba(0, 255, 255, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      #results img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 0 15px #00e0ff;
+      }
+      #results h4 {
+        color: #00ff90;
+        font-weight: 700;
+        text-shadow: 0 0 10px #00ff90;
+      }
+      #results p {
+        font-size: 1rem;
+        color: #bbb;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 576px) {
+        .glass-card {
+          padding: 30px 20px;
+        }
         #results img {
-            max-height: 400px;
-            margin-top: 15px;
+          max-height: 300px;
         }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .btn {
-            width: 100%;
-        }
-
-        .lead {
-            margin-bottom: 30px; /* Space between the heading and the form */
-        }
+      }
     </style>
-</head>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>MRI Tumor Detection System</h1>
+        <p>Upload an MRI image to detect if there is a tumor and its type.</p>
+      </div>
 
-<body>
-    <div class="container mt-5">
-        <div class="text-center">
-            <h1 class="display-4 text-primary">MRI Tumor Detection System</h1>
-            <p class="lead text-secondary">Upload an MRI image to detect if there is a tumor and its type.</p>
-        </div>
+      <!-- Upload Form -->
+      <div class="glass-card">
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+          <div class="mb-4">
+            <label for="file" class="form-label fw-bold"
+              >Select MRI Image</label
+            >
+            <input
+              type="file"
+              class="form-control form-control-lg"
+              id="file"
+              name="file"
+              accept="image/*"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">
+            <i class="fas fa-upload me-2"></i> Upload & Detect
+          </button>
+          <div class="progress mt-3">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </form>
+      </div>
 
-        <!-- File Upload Form -->
-        <div class="card shadow p-4 mt-4">
-            <form method="POST" enctype="multipart/form-data">
-                <div class="mb-3">
-                    <label for="file" class="form-label">Select MRI Image:</label>
-                    <input type="file" class="form-control" id="file" name="file" accept="image/*" required>
-                </div>
-                <button type="submit" class="btn btn-primary">Upload and Detect</button>
-            </form>
-        </div>
-
-        {% if result %}
-        <!-- Display Results -->
-        <div id="results" class="mt-4">
-            <div class="card shadow">
-                <div class="card-body">
-                    <h4 class="card-title text-success">{{ result }}</h4>
-                    <p class="card-text text-muted">Confidence: {{ confidence }}%</p>
-                    <img src="{{ file_path }}" class="img-fluid rounded" alt="Uploaded Image">
-                </div>
-            </div>
-        </div>
-        {% endif %}
+      <!-- Results -->
+      {% if result %}
+      <div id="results">
+        <h4>{{ result }}</h4>
+        <p>Confidence: {{ confidence }}%</p>
+        <img src="{{ file_path }}" alt="Uploaded Image" />
+      </div>
+      {% endif %}
     </div>
-</body>
+
+    <!-- JS for Progress Bar Animation -->
+    <script>
+      const form = document.getElementById("uploadForm");
+      const progressBar = document.getElementById("progressBar");
+
+      form.addEventListener("submit", function (e) {
+        progressBar.style.width = "0%";
+        let width = 0;
+        const interval = setInterval(() => {
+          if (width >= 100) clearInterval(interval);
+          width += 2; // simulate upload/detection
+          progressBar.style.width = width + "%";
+        }, 50);
+      });
+    </script>
+  </body>
 </html>
