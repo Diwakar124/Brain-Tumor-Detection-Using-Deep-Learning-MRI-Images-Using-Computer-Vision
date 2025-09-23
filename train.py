@@ -14,8 +14,8 @@ from sklearn.metrics import classification_report, confusion_matrix, roc_curve, 
 
 
 # Directories
-train_dir = 'D:/Data analytics/DL Project/Brain tumor/uploads/MRI Images/Training'
-test_dir  = 'D:/Data analytics/DL Project/Brain tumor/uploads/MRI Images/Testing'
+train_dir = 'add path of your Train MRI images folder'
+test_dir  = 'add path of your test MRI images folder'
 MODEL_PATH = "brain_tumor_model.h5"
 IMAGE_SIZE = 128  # Image size for training
 batch_size = 20
